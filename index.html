@@ -88,6 +88,16 @@
 </header>
 
 <main>
+<!-- Ceremonial Opening Overlay -->
+<div id="intro-gate" class="intro-gate" aria-label="Open Vehra Shagna Da">
+  <div class="gate-panel gate-left"></div>
+  <div class="gate-panel gate-right"></div>
+  <button id="open-gate-btn" class="wax-seal-btn" type="button">
+    <span class="seal-monogram">V&amp;S</span>
+    <span class="seal-hint">Tap to Enter</span>
+  </button>
+</div>
+
 <section class="hero-block hero-immersive">
   <canvas id="vehra-shader" class="hero-shader" aria-hidden="true"></canvas>
   <div class="vehra-pattern-layer" aria-hidden="true"></div>
@@ -119,6 +129,31 @@
     </div>
   </div>
 </section>
+
+<!-- Runway Lookbook Section -->
+<section class="runway-section" aria-label="Runway Lookbook">
+  <header class="runway-header">
+    <h2>Bridal Utsav 2027</h2>
+    <div class="cart-pill">Bag (<span id="bag-count">0</span>)</div>
+  </header>
+
+  <div class="runway-layout">
+    <div class="runway-stage" id="runway-stage">
+      <div class="runway-track" id="runway-track"></div>
+      <div class="runway-controls">
+        <button id="prev-look" type="button" aria-label="Previous look">←</button>
+        <span id="look-label">LOOK 01</span>
+        <button id="next-look" type="button" aria-label="Next look">→</button>
+      </div>
+    </div>
+
+    <aside class="shop-rail">
+      <h3>Shop the Look</h3>
+      <div class="rail-items" id="rail-items"></div>
+    </aside>
+  </div>
+</section>
+
 
 <section class="section section-sandstone">
   <div class="container">
@@ -226,6 +261,19 @@
     </div>
   </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var gate = document.getElementById('intro-gate');
+  var btn = document.getElementById('open-gate-btn');
+  if (gate && btn) {
+    btn.addEventListener('click', function () {
+      gate.classList.add('is-open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+</script>
 
 </main>
 <footer class="site-footer">

@@ -299,3 +299,171 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* === 1. Ceremonial Opening Gate === */
+.intro-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  pointer-events: auto;
+  overflow: hidden;
+  transition: opacity 0.5s ease 0.7s, visibility 0.5s ease 0.7s;
+}
+.intro-gate.is-open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gate-panel {
+  flex: 1;
+  background: linear-gradient(180deg, #e8dfd3 0%, #d8c8b8 100%);
+  border-color: rgba(184, 159, 125, 0.45);
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.gate-left { border-right: 1px solid rgba(184, 159, 125, 0.6); }
+.gate-right { border-left: 1px solid rgba(184, 159, 125, 0.6); }
+.intro-gate.is-open .gate-left { transform: translateX(-100%); }
+.intro-gate.is-open .gate-right { transform: translateX(100%); }
+
+.wax-seal-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 159, 125, 0.7);
+  background: #f6f2ea;
+  color: #1e1b18;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 32px rgba(30, 27, 24, 0.18);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.intro-gate.is-open .wax-seal-btn {
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+}
+.seal-monogram { font-family: var(--font-display, Georgia, serif); font-size: 28px; }
+.seal-hint { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+
+/* === 2. Runway Lookbook === */
+.runway-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 36px) 56px;
+}
+.runway-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.cart-pill {
+  padding: 6px 14px;
+  border: 1px solid rgba(184, 159, 125, 0.55);
+  border-radius: 999px;
+  font-size: 13px;
+}
+.runway-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: center;
+}
+.runway-stage {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(246, 242, 234, 0.9), transparent 70%);
+}
+.runway-look {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  width: 280px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, filter 0.6s ease;
+  transform-origin: bottom center;
+  cursor: pointer;
+}
+.runway-look img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+  display: block;
+}
+.runway-controls {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+.runway-controls button {
+  background: none;
+  border: 1px solid rgba(184, 159, 125, 0.6);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  color: inherit;
+}
+.shop-rail h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+.rail-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rail-card {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid rgba(184, 159, 125, 0.35);
+  border-radius: 8px;
+}
+.rail-card img { width: 72px; height: 84px; object-fit: cover; border-radius: 4px; }
+.rail-card b { display: block; font-size: 13px; }
+.rail-card span { font-size: 12px; opacity: 0.75; }
+.add-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #1e1b18;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+@media (max-width: 768px) {
+  .runway-layout { grid-template-columns: 1fr; }
+  .runway-stage { height: 420px; }
+  .runway-look { width: 220px; }
+  .runway-look img { height: 340px; }
+  .rail-items {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+  }
+  .rail-card {
+    min-width: 240px;
+    scroll-snap-align: start;
+  }
+}
