@@ -300,170 +300,29 @@
   }
 }
 
-/* === 1. Ceremonial Opening Gate === */
-.intro-gate {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  pointer-events: auto;
-  overflow: hidden;
-  transition: opacity 0.5s ease 0.7s, visibility 0.5s ease 0.7s;
-}
-.intro-gate.is-open {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.gate-panel {
-  flex: 1;
-  background: linear-gradient(180deg, #e8dfd3 0%, #d8c8b8 100%);
-  border-color: rgba(184, 159, 125, 0.45);
-  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
-}
-.gate-left { border-right: 1px solid rgba(184, 159, 125, 0.6); }
-.gate-right { border-left: 1px solid rgba(184, 159, 125, 0.6); }
-.intro-gate.is-open .gate-left { transform: translateX(-100%); }
-.intro-gate.is-open .gate-right { transform: translateX(100%); }
 
-.wax-seal-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  border: 1px solid rgba(184, 159, 125, 0.7);
-  background: #f6f2ea;
-  color: #1e1b18;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 12px 32px rgba(30, 27, 24, 0.18);
-  transition: transform 0.35s ease, opacity 0.35s ease;
-}
-.intro-gate.is-open .wax-seal-btn {
-  transform: translate(-50%, -50%) scale(0.8);
-  opacity: 0;
-}
-.seal-monogram { font-family: var(--font-display, Georgia, serif); font-size: 28px; }
-.seal-hint { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+/* Runway Lookbook */
+:root{--font-display:"Instrument Serif",serif;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}body{margin:0;background:#f6f2ea;font:15px "Plus Jakarta Sans",sans-serif}.runway-section{background:linear-gradient(#f6f2ea,#ede5d6);color:#1e1b18;padding:24px var(--gutter,16px) 40px;overflow:hidden}
+.runway-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.runway-header h2{font:400 clamp(30px,5vw,56px)/1 var(--font-display);text-transform:uppercase;margin:0}
+.cart-pill,.runway-section button{font:inherit;font-size:14px;cursor:pointer;background:none;color:inherit;border:1px solid #8a363e;border-radius:99px;padding:8px 16px}
+.runway-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px}
+.runway-track{position:relative;height:clamp(420px,70vh,620px);touch-action:pan-y;cursor:grab;user-select:none}
+.look{position:absolute;bottom:0;left:var(--x);height:100%;aspect-ratio:3/5;transform:translateX(-50%) scale(var(--s));transform-origin:bottom center;opacity:var(--o);filter:blur(var(--b));transition:all .7s cubic-bezier(.22,1,.36,1)}
+.look>*{width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none}
+.runway-controls{display:flex;gap:16px;align-items:center;margin-top:16px}
+#look-label{font:400 36px var(--font-display);min-width:5.5em;text-align:center}
+.shop-rail h3{font:400 24px var(--font-display);text-transform:uppercase}
+.rail-items{display:grid;gap:12px}
+.rail-card{background:#fffdf8;border:1px solid rgba(184,159,125,.5);padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;animation:rail .5s both}
+@keyframes rail{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:800px){.runway-layout{grid-template-columns:minmax(0,1fr)}.rail-items{grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.look,.rail-card{transition:none;animation:none}}
+.look-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:1180px;margin:auto;padding:48px 16px}
+.look-card img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:160px 160px 4px 4px}
+.look-card h3{font:400 24px var(--font-display);margin:10px 0 6px}
 
-/* === 2. Runway Lookbook === */
-.runway-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 24px clamp(16px, 3vw, 36px) 56px;
-}
-.runway-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-.cart-pill {
-  padding: 6px 14px;
-  border: 1px solid rgba(184, 159, 125, 0.55);
-  border-radius: 999px;
-  font-size: 13px;
-}
-.runway-layout {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 24px;
-  align-items: center;
-}
-.runway-stage {
-  position: relative;
-  height: 520px;
-  overflow: hidden;
-  background: radial-gradient(circle at center, rgba(246, 242, 234, 0.9), transparent 70%);
-}
-.runway-look {
-  position: absolute;
-  bottom: 44px;
-  left: 50%;
-  width: 280px;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, filter 0.6s ease;
-  transform-origin: bottom center;
-  cursor: pointer;
-}
-.runway-look img {
-  width: 100%;
-  height: 440px;
-  object-fit: cover;
-  border-radius: 12px 12px 0 0;
-  display: block;
-}
-.runway-controls {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 13px;
-  letter-spacing: 0.1em;
-}
-.runway-controls button {
-  background: none;
-  border: 1px solid rgba(184, 159, 125, 0.6);
-  border-radius: 50%;
-  width: 34px;
-  height: 34px;
-  cursor: pointer;
-  color: inherit;
-}
-.shop-rail h3 {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 12px;
-}
-.rail-items {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.rail-card {
-  display: grid;
-  grid-template-columns: 72px 1fr auto;
-  gap: 12px;
-  align-items: center;
-  padding: 8px;
-  border: 1px solid rgba(184, 159, 125, 0.35);
-  border-radius: 8px;
-}
-.rail-card img { width: 72px; height: 84px; object-fit: cover; border-radius: 4px; }
-.rail-card b { display: block; font-size: 13px; }
-.rail-card span { font-size: 12px; opacity: 0.75; }
-.add-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid #1e1b18;
-  background: transparent;
-  cursor: pointer;
-  font-size: 18px;
-  line-height: 1;
-}
-@media (max-width: 768px) {
-  .runway-layout { grid-template-columns: 1fr; }
-  .runway-stage { height: 420px; }
-  .runway-look { width: 220px; }
-  .runway-look img { height: 340px; }
-  .rail-items {
-    flex-direction: row;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 6px;
-  }
-  .rail-card {
-    min-width: 240px;
-    scroll-snap-align: start;
-  }
-}
+
+
+
+.btn{display:inline-block;border:1px solid #8a363e;border-radius:99px;padding:8px 20px;color:#1e1b18;text-decoration:none}body{color:#1e1b18}
