@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Vehra Shagna Da — Visual Style Tokens
+   Extracted from Shagna Da Vehra Visual Identity (ESTD 2026)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Simple Journey";
+  src: url("../fonts/Simple-Journey.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Palette */
+  --bg-parchment: #f6f2ea;
+  --bg-sandstone: #ede5d6;
+  --bg-ivory-card: #faf7f1;
+  --ink-espresso: #1e1b18;
+  --ink-muted: #5a5147;
+  --ink-light: #f6f2ea;
+  --ink-light-muted: rgba(246, 242, 234, 0.76);
+
+  /* Brand Accents */
+  --burgundy-royal: #8a363e;
+  --burgundy-deep: #5e1719;
+  --vermilion-wash: #c8431b;
+  --gold-sandstone: #b89f7d;
+  --gold-hairline: rgba(184, 159, 125, 0.38);
+  --dark-haveli: #141210;
+  --dark-surface: #1d1916;
+
+  /* Typography (Instrument Serif + Italic + light Plus Jakarta Sans) */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-italic: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --container-max: 1180px;
+  --gutter: clamp(16px, 3vw, 36px);
+
+  /* Elevation & Transitions */
+  --shadow-soft: 0 18px 46px -18px rgba(30, 27, 24, 0.14);
+  --shadow-card: 0 12px 32px -12px rgba(30, 27, 24, 0.1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-parchment);
+  color: var(--ink-espresso);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
